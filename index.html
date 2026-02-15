@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Manifold of Wishes | Happy Tet 2026</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="src/css/style.css">
+
+    <!-- Libraries (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-black': '#050505',
+                        'luxury-gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'ultra-wide': '0.3em',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Audio Source -->
+    <audio id="bgMusic" preload="auto">
+        <source src="assets/nhactet.mp3" type="audio/mpeg">
+        <source
+            src="https://cdn.pixabay.com/download/audio/2024/01/16/audio_9829f05786.mp3?filename=lofi-study-185068.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas -->
+    <canvas id="canvas-container"></canvas>
+
+    <!-- UI Layer -->
+    <div id="ui-layer">
+
+        <!-- Screen 1: Interaction -->
+        <div id="start-screen" class="flex flex-col items-center">
+
+            <div style="position: relative;">
+                <!-- Progress Ring -->
+                <svg class="progress-ring-container" viewBox="0 0 100 100">
+                    <circle class="progress-ring__circle" stroke-width="1.5" fill="transparent" r="48" cx="50" cy="50"
+                        stroke-dasharray="301.59" stroke-dashoffset="301.59" />
+                </svg>
+
+                <!-- Envelope -->
+                <div class="envelope-container" id="interaction-btn">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-text">
+                            Vạn<br>Sự<br>Như<br>Ý
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instruction -->
+            <div class="instruction-text">
+                Hold to Wish<br>
+                <span class="text-sm normal-case tracking-widest opacity-80" style="color: #FFD700;">(Giữ lì xì để
+                    mở)</span>
+            </div>
+        </div>
+
+        <!-- Screen 3: Message -->
+        <div class="message-container" id="message-container">
+            <p class="message-text" id="message-text"></p>
+        </div>
+
+        <!-- Screen 4: Subtitle -->
+        <div id="finale-subtitle"
+            class="absolute bottom-1/4 left-0 w-full text-center opacity-0 pointer-events-none z-20 px-4">
+            <p class="text-white text-lg md:text-xl font-light tracking-widest italic"
+                style="text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);">
+                "Người là điểm giao của mùa thu và ánh sáng,<br>
+                nơi vạn vật tìm thấy sự <span class="text-luxury-gold font-bold" style="color: #FFD700;">cân bằng tuyệt
+                    đối</span>."
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Error/Warning Layer for Local File Access -->
+    <div id="cors-warning"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; color: white; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;">
+        <h2 style="color: #FFD700; font-size: 2rem; margin-bottom: 20px;">⚠️ Cảnh báo chạy cục bộ</h2>
+        <p style="font-size: 1.2rem; line-height: 1.6; max-width: 600px;">
+            Dự án này sử dụng <strong>ES Modules</strong> hiện đại.<br>
+            Bạn không thể chạy trực tiếp bằng cách click vào file HTML (giao thức <code>file://</code>).
+        </p>
+        <p style="margin-top: 20px; color: #aaa;">
+            Vui lòng cài đặt <strong>Live Server</strong> (VS Code extension) hoặc chạy qua một localhost server.<br>
+            Nếu bạn đã upload lên Vercel/Netlify, hãy bỏ qua thông báo này.
+        </p>
+    </div>
+
+    <script>
+        // Check if running on file protocol
+        if (window.location.protocol === 'file:') {
+            document.getElementById('cors-warning').style.display = 'flex';
+        }
+    </script>
+
+    <!-- Main Logic -->
+    <script type="module" src="src/js/main.js"></script>
+</body>
+
+</html>
